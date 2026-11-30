@@ -71,12 +71,14 @@ nestweaver context processPayment
 
 This uses Personalized PageRank to surface the symbols most relevant to your query — call sites, dependencies, type definitions, and more — without reading raw source files.
 
-Search across symbols and notes:
+Search symbol names by substring:
 
 ```bash
 nestweaver search "main"
 # Found N symbol(s) matching 'main':
 ```
+
+`nestweaver search` matches symbol names only. To search notes and symbols together, use `nestweaver brain search "<query>"`.
 
 ## Watch for changes
 

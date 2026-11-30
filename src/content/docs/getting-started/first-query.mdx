@@ -65,11 +65,17 @@ nestweaver context UserService --intent understand-architecture
 
 ## Search by keyword
 
-Find symbols and notes matching a keyword:
+Find symbols whose names contain a keyword:
 
 ```bash
 nestweaver search "authentication"
 # Found N symbol(s) matching 'authentication':
+```
+
+`nestweaver search` matches symbol names only and does not search note bodies. To search notes and symbols together, use `nestweaver brain search`:
+
+```bash
+nestweaver brain search "authentication"
 ```
 
 For regex patterns across indexed text:
