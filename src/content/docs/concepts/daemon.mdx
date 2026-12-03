@@ -41,7 +41,9 @@ The daemon follows a hands-off lifecycle — you rarely need to manage it direct
 
 **Idle timeout:** The daemon self-terminates after a period of inactivity (no active connections or in-flight queries). An explicit `nestweaver daemon start` uses 1 hour (`--idle-timeout`, default 3600 seconds). An autostarted daemon for a database that looks temporary (under `/tmp`, `$TMPDIR` or `/var/folders`) uses 60 seconds instead, tunable with `NESTWEAVER_EPHEMERAL_IDLE_TIMEOUT_SECS`; set `NESTWEAVER_REAL_DB_UNDER_TEMP_ROOT=1` when a long-lived database lives under one of those paths.
 
-**Version mismatch restart:** When a client connects to a running daemon and detects that the daemon binary is an older version than the client, it automatically restarts the daemon with the newer binary. This ensures that `cargo install` or npm updates take effect without manual daemon management.
+**Version mismatch restart:** When a client connects to a running daemon and detects that the daemon binary is a different version from the client, it restarts the daemon with the client's own binary, even when that binary is older. This makes an npm update or a source build take effect without manual daemon management, and it is why nothing may keep launching an older binary.
+
+**Stopping with MCP sessions open:** From 12.3.0, `daemon stop`, `daemon restart` and the automatic replacement after an upgrade no longer wait on an editor or agent that has an MCP session open. Once its writes have drained, the daemon waits at most ten seconds for connected clients, then exits. A daemon or `nestweaver mcp` proxy from 12.2.9 or earlier has no such bound, so when upgrading from those versions quit editors and agents that run `nestweaver mcp` first. `nestweaver daemon --db <db> stop --force` also ends the wait, but abandons any write still in flight. A client that finds a daemon of a different version replaces it, even when the daemon is newer, so make sure nothing still launches an older binary.
 
 ```bash
 # --db is required when NESTWEAVER_DB is unset. A bare daemon command

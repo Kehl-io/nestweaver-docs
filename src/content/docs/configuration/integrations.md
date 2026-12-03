@@ -25,7 +25,7 @@ sidebar:
 | Cline          | —                                      | Nothing: setup prints the entry to add in Cline's MCP Servers panel                                                                      |
 | OpenCode       | `opencode.json`                        | MCP server config under `mcp` (`"type": "local"`)                                                                                        |
 | Trae           | `.trae/config.json`                    | MCP server config. Unverified: Trae's own docs do not name this file; check Trae's MCP settings                                          |
-| Devin          | `devin.json`                           | MCP server config. Devin reads `.devin/mcp_config.json` instead, so add the entry there by hand                                          |
+| Devin          | `.devin/mcp_config.json`               | MCP server config under `mcpServers`                                                                                                     |
 | Hermes         | `.hermes/config.json`                  | MCP server config. HermesAgent ignores this file; configure `~/.hermes/config.yaml` by hand ([HermesAgent](/integrations/hermes-agent/)) |
 
 ## Running setup
@@ -156,7 +156,7 @@ Setup auto-detects tools by checking for their config directories and binaries:
 | Cline          | `.cline/` directory                                                                            |
 | OpenCode       | `opencode.json`, `.opencode/` directory or `opencode` binary in PATH                           |
 | Trae           | `.trae/` directory                                                                             |
-| Devin          | `devin.json` or `devin` binary in PATH                                                         |
+| Devin          | `.devin/` directory or `devin` binary in PATH                                                  |
 | Hermes         | `.hermes/` directory or `hermes` binary in PATH                                                |
 
 Use `--all` to configure all 16 tools regardless of detection. `--force` overwrites customized skill and guide files and rebinds an entry that names a different `--db`; it never overwrites `.github/copilot-instructions.md` or an `AGENTS.md` without NestWeaver's generated-section markers. The tool name is positional: `nestweaver setup claude-code`.
@@ -170,7 +170,7 @@ lite mode, or your explicit allowlist), then query `brain_status`, a known symbo
 with `brain_search` and its caller with `brain_impact`. A written config or a
 successful CLI command alone does not prove MCP activation. See the
 [verification walkthrough](/integrations/verification/) and
-[12.2.9 upgrade procedure](/guides/release-12-2-9/).
+[12.3.0 upgrade procedure](/guides/release-12-3-0/).
 
 The package's `mcpName` and `server.json` prepare official MCP Registry identity;
 installation does not create a registry listing. See the separate

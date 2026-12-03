@@ -94,6 +94,8 @@ Use when you know the project name. For ad-hoc topics, use `brain_context` with 
 | `include_seeds`          | `boolean`  | No       | When true, include the full seeds array in the response. Default false.                                                                                                             |
 | `intent`                 | `string`   | No       | Query intent hint: `find-definition`, `understand-architecture` (default for project_context), `analyze-impact`, `general-context`, or `project-context`, plus their short aliases. |
 
+The response reports `truncated_by` when it was cut: `token_budget` means your budget bound the answer (raise `token_budget`), and `output_cap` means the transport's 20 KB byte cap removed rows after the budget (raising `token_budget` will not help, so narrow with `repos`, `path_prefix` or `kinds`). With `output_cap`, `tokens_used` is recomputed from the delivered payload (about one token per four bytes) and `more_available` counts every undelivered row. A byte cut on a federated, merged response keeps the earlier `token_budget` label.
+
 ## get_summary
 
 Generate deterministic architectural summaries at four granularity levels: symbol, file, cluster, or hub. Derived from graph data without an LLM.

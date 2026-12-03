@@ -32,7 +32,7 @@ This auto-detects installed AI tools and writes the MCP server configuration for
 | Cline                                      | —                                      | Setup prints the entry to add in Cline's panel                          |
 | OpenCode                                   | `opencode.json`                        | Under the `mcp` key                                                     |
 | Trae                                       | `.trae/config.json`                    | Path not confirmed by Trae's docs; check Trae's MCP settings            |
-| Devin                                      | `devin.json`                           | Devin reads `.devin/mcp_config.json`; add the entry there by hand       |
+| Devin                                      | `.devin/mcp_config.json`               | MCP server config under `mcpServers`                                    |
 
 ### Tools not covered by setup
 
@@ -115,7 +115,7 @@ lite mode, or your explicit allowlist), then query `brain_status`, a known symbo
 with `brain_search` and its caller with `brain_impact`. A written config or a
 successful CLI command alone does not prove MCP activation. See the
 [verification walkthrough](/integrations/verification/) and
-[12.2.9 upgrade procedure](/guides/release-12-2-9/).
+[12.3.0 upgrade procedure](/guides/release-12-3-0/).
 
 The package's `mcpName` and `server.json` prepare official MCP Registry identity;
 installation does not create a registry listing. See the separate

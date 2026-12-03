@@ -7,8 +7,8 @@ sidebar:
 
 Install the CLI, then [index a repository](/getting-started/quick-start/). If you want the picture first, read [what NestWeaver is](/getting-started/overview/) or the [Web UI tour](/web-ui/).
 
-:::caution[Upgrading an existing database to 12.2.9]
-Stop the old daemon and back up with the previous binary before installing. Run `stale-check` and force-index any repository reported as `outdated_resolver`. A current 12.2.8 graph stays compatible. See the [12.2.9 upgrade and rollback steps](/guides/release-12-2-9/).
+:::caution[Upgrading an existing database to 12.3.0]
+Before installing, quit editors and agents that run `nestweaver mcp`, stop the old daemon and back up with the previous binary. Force-index every repository once for resolver generation 25, and refresh any vault that still reports stale Markdown derivation. See the [12.3.0 upgrade and rollback steps](/guides/release-12-3-0/).
 :::
 
 ## npm (recommended)

@@ -11,8 +11,8 @@ Brain commands connect Obsidian vaults and markdown directories to the code know
 
 | Command         | Description                                             | Key Flags                                                                                                            |
 | --------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `brain add`     | Index a vault into the knowledge graph                  | `--name`, `--instance`, `--db`, `--config`, `--ignore`                                                               |
-| `brain remove`  | Remove a vault (cascade-deletes nodes; files untouched) | positional vault path, `--instance`, `--db`, `--config`                                                              |
+| `brain add`     | Index a vault into the knowledge graph                  | `--name`, `--instance`, `--db`, `--config`, `--ignore`, `--json`                                                     |
+| `brain remove`  | Remove a vault (cascade-deletes nodes; files untouched) | positional vault path, `--instance`, `--db`, `--config`, `--json`                                                    |
 | `brain list`    | List all indexed vaults with note counts                | `--json`, `--db`                                                                                                     |
 | `brain status`  | Show vault counts, staleness, and index health          | `--json`, `--db`, `--config`                                                                                         |
 | `brain refresh` | Force a full re-index of one vault                      | positional vault path, `--name`, `--instance`, `--db`, `--config`, `--since`, `--ignore`, `--json`, `--fail-on-skip` |
@@ -31,7 +31,7 @@ Brain commands connect Obsidian vaults and markdown directories to the code know
 | ---------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `brain watch`          | Watch vault for changes and re-index  | positional vault path, `--name`, `--instance`, `--db`, `--ignore`, `--config`, `--refresh-wiki-hours`, `--force` |
 | `brain stale-check`    | Compare indexed SHA against git HEAD  | `--json`, `--db`                                                                                                 |
-| `brain reindex-search` | Rebuild the Tantivy BM25 search index | `--db`                                                                                                           |
+| `brain reindex-search` | Rebuild the Tantivy BM25 search index | `--db`, `--json`                                                                                                 |
 
 ## Health
 
@@ -69,7 +69,7 @@ nestweaver brain status
 
 `brain search --limit` caps notes and code symbols separately (1–1000, default 20), so a query matching both can return up to twice the limit. A vault name must be unique in the database, ignoring case; give a second vault whose folder has the same name its own `--name`.
 
-`brain refresh <path>` re-indexes the one vault at that path. `--json` prints one result object with every skipped file, and `--fail-on-skip` exits 1 when a note was skipped for any reason other than a `.brainignore` exclusion. `brain status` also reports an interrupted vault refresh or embedding pass until it finishes, and a watcher that could not publish a batch.
+`brain refresh <path>` re-indexes the one vault at that path. `--json` prints one result object with every skipped file, and `--fail-on-skip` exits 1 only for a real coverage loss: a note that is oversized, binary, unreadable or failed to parse, or an ignore file that could not be applied. Notes skipped by policy (`.brainignore` matches, symlinks, default-pruned directories and configured excludes) are listed as "Not indexed by policy", do not fail it, and leave `coverage_status` as `complete`. `brain status` also reports an interrupted vault refresh or embedding pass until it finishes, and a watcher that could not publish a batch.
 
 ## Changes since the last index
 

@@ -59,15 +59,16 @@ Indexing never runs programs from the repository it reads. Git is called with th
 
 Go files marked `//go:build ignore` (or the legacy `// +build ignore`) are left out of package resolution and build variants, as `go build` leaves them out.
 
-## Upgrading to 12.2.9
+## Upgrading to 12.3.0
 
-[Back up with the previous binary before installing](/guides/release-12-2-9/#upgrade-an-existing-database). Resolver generation remains **24** and parsed-cache version remains **18**. Keep the same database and config bindings.
+[Quit editors, stop the old daemon and back up with the previous binary before installing](/guides/release-12-3-0/#upgrade-an-existing-database). Resolver generation is **25**, parsed-cache version is **19** and Markdown derivation is **5**. Force-index every repository once, keeping the same database and config bindings. A plain incremental index leaves a repository at Git HEAD unchanged.
 
 ```sh
+nestweaver index --repo /path/to/repo --force --db /path/to/nestweaver.lbug --config /path/to/instance.toml
 nestweaver stale-check --db /path/to/nestweaver.lbug --config /path/to/instance.toml
 ```
 
-Force-index each repository reported as `outdated_resolver`. Refresh a vault if it still reports stale derivation after daemon startup. See the [12.2.9 release and upgrade guide](/guides/release-12-2-9/) for storage and rollback details.
+Refresh a vault if it still reports stale derivation after daemon startup, then run `nestweaver clusters` once. See the [12.3.0 release and upgrade guide](/guides/release-12-3-0/) for storage and rollback details. [12.2.9 upgrade guide](/guides/release-12-2-9/) is kept for reference.
 
 ## Upgrading to 12.2.5
 
@@ -138,7 +139,7 @@ nestweaver stale-check --db ./nestweaver.lbug
 nestweaver index --repo ./my-project --db ./nestweaver.lbug --force
 ```
 
-A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.2.9 the generation is 24; every repository recorded at another generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
+A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.3.0 the generation is 25; every repository recorded at another generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
 
 An index that is killed part-way is recorded as incomplete: `stale-check` reports the repo as `incomplete`, and the next `index` rebuilds it in full.
 
