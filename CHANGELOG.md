@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2](https://github.com/Kehl-io/nestweaver-docs/compare/v0.9.1...v0.9.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* correct note-search claims in getting-started pages ([#41](https://github.com/Kehl-io/nestweaver-docs/issues/41)) ([9d2292c](https://github.com/Kehl-io/nestweaver-docs/commit/9d2292ccaff6a5c68b3fbbfbb9ec704dafed8338))
+* document the NestWeaver 12.3.0 upgrade ([#43](https://github.com/Kehl-io/nestweaver-docs/issues/43)) ([f824ec4](https://github.com/Kehl-io/nestweaver-docs/commit/f824ec4354f660af7222d6a43338311caeb717fc))
+
 ## [0.9.1](https://github.com/Kehl-io/nestweaver-docs/compare/v0.9.0...v0.9.1) (2026-11-26)
 
 
