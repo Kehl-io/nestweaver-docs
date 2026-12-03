@@ -119,19 +119,19 @@ Betweenness is computed via Brandes' algorithm with sampling (approximate for la
 
 View the codebase's high-level architecture via Louvain-style local moving community detection. This is not the full Leiden algorithm. The entry point is still named `leiden`.
 
-| Parameter             | Type       | Required | Description                                                                    |
-| --------------------- | ---------- | -------- | ------------------------------------------------------------------------------ |
-| `resolution`          | `number`   | No       | Resolution. Higher yields more, smaller clusters. Default 0.5.                 |
-| `cluster_id`          | `integer`  | No       | Return one cluster by its numeric ID. An unknown ID is a `not_found` miss.     |
-| `repos`               | `string[]` | No       | Cluster only the subgraph of these repos, at most 100.                         |
-| `limit`               | `integer`  | No       | Max clusters per page, 0--1000. Default 50.                                    |
-| `members`             | `integer`  | No       | Member symbols per cluster, 0--200. Default 20.                                |
-| `cluster_offset`      | `integer`  | No       | Cluster page offset.                                                           |
-| `member_offset`       | `integer`  | No       | Member page offset within a cluster (members are sorted by UID).               |
-| `page_token`          | `string`   | No       | Token from a previous page, so the next page keeps the same scope.             |
-| `expected_generation` | `integer`  | No       | Graph generation from a previous page; a page from a changed graph is refused. |
+| Parameter             | Type       | Required | Description                                                                                                                                                                                                                      |
+| --------------------- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resolution`          | `number`   | No       | Resolution. Higher yields more, smaller clusters. Default 0.5.                                                                                                                                                                   |
+| `cluster_id`          | `integer`  | No       | Return one cluster by its numeric ID. An unknown ID is a `not_found` miss.                                                                                                                                                       |
+| `repos`               | `string[]` | No       | Cluster only the subgraph of these repos, at most 100. A repository-restricted caller must pass `repos` naming only repositories it can see; a call without `repos` is refused, and results come from visible repositories only. |
+| `limit`               | `integer`  | No       | Max clusters per page, 0--1000. Default 50.                                                                                                                                                                                      |
+| `members`             | `integer`  | No       | Member symbols per cluster, 0--200. Default 20.                                                                                                                                                                                  |
+| `cluster_offset`      | `integer`  | No       | Cluster page offset.                                                                                                                                                                                                             |
+| `member_offset`       | `integer`  | No       | Member page offset within a cluster (members are sorted by UID).                                                                                                                                                                 |
+| `page_token`          | `string`   | No       | Token from a previous page, so the next page keeps the same scope.                                                                                                                                                               |
+| `expected_generation` | `integer`  | No       | Graph generation from a previous page; a page from a changed graph is refused.                                                                                                                                                   |
 
-Returns cluster name, cohesion score, key files, and member symbols per cluster.
+Returns cluster name, cohesion score, key files, and member symbols per cluster. Cluster ids are numbered by size, largest first, then by lowest member uid; after upgrading to 12.3.0 run `clusters` once, because ids from an older run change.
 
 ## cross_repo_contracts
 

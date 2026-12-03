@@ -65,3 +65,9 @@ On a server that indexes from bare clones, `read_symbols` may return empty bodie
 ## Authentication
 
 The server authenticates clients with a bearer token supplied via `--auth-token` (server) and `--token` / the connect flow (client). Keep the token in an environment variable or secret store; never commit it. TLS is mandatory for `grpcs://` — generate a certificate and key for `--tls-cert` / `--tls-key`.
+
+### Restricted callers and vaults
+
+When the server config has any `[authz]` rule, the query token and unauthenticated callers are restricted, and from 12.3.0 they receive no vault content. Rules grant repositories, not vaults, so vault tools (`note_get`, `backlinks`, `brain_broken_links`, `brain_orphan_documents`, `brain_topic_clusters`, `brain_tag_graph`, `brain_doc_stats` and the `brain_memory_*` tools), their RPCs, and the vault and project listings are refused. `brain_search` answers with code symbols only: no notes, tags, alias expansion or note totals. The health check withholds watcher detail. Before 12.3.0, a restricted token could read every vault.
+
+The admin token, the local socket, stdio and servers without `[authz]` rules are unchanged. Per-vault grants do not exist yet, so a restricted caller that needs vault content needs a separate server instance without `[authz]` rules. A hybrid client whose upstream token is restricted gets local vault results only.
