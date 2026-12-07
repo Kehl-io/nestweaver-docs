@@ -66,8 +66,10 @@ On a server that indexes from bare clones, `read_symbols` may return empty bodie
 
 The server authenticates clients with a bearer token supplied via `--auth-token` (server) and `--token` / the connect flow (client). Keep the token in an environment variable or secret store; never commit it. TLS is mandatory for `grpcs://` — generate a certificate and key for `--tls-cert` / `--tls-key`.
 
-### Restricted callers and vaults
+### Restricted callers, projects, and vaults
 
-When the server config has any `[authz]` rule, the query token and unauthenticated callers are restricted, and from 12.3.0 they receive no vault content. Rules grant repositories, not vaults, so vault tools (`note_get`, `backlinks`, `brain_broken_links`, `brain_orphan_documents`, `brain_topic_clusters`, `brain_tag_graph`, `brain_doc_stats` and the `brain_memory_*` tools), their RPCs, and the vault and project listings are refused. `brain_search` answers with code symbols only: no notes, tags, alias expansion or note totals. The health check withholds watcher detail. Before 12.3.0, a restricted token could read every vault.
+When either `[authz.rules]` or `[authz.project_rules]` is enabled, restricted callers can list the repositories granted to them. Repository rules match repository URLs or UIDs. Project rules grant project metadata by exact, instance-qualified UID, such as `proj:default:0123456789ab`. Copy the actual UID from an admin’s `nestweaver list-projects --json` output. In a listed project, each member repository still requires a separate repository grant. Unknown tokens see no repositories or project metadata.
 
-The admin token, the local socket, stdio and servers without `[authz]` rules are unchanged. Per-vault grants do not exist yet, so a restricted caller that needs vault content needs a separate server instance without `[authz]` rules. A hybrid client whose upstream token is restricted gets local vault results only.
+Vault content stays restricted to the administrator. Vault tools, their RPCs, and vault listings are refused for restricted callers. `brain_search` returns only code symbols to those callers. The health check withholds watcher detail. A hybrid client with a restricted upstream token sees vault results from its local graph.
+
+Authorization changes require restarting the server. See the [12.4.0 instance configuration reference](https://github.com/Kehl-io/nestweaver/blob/v12.4.0/docs/guide/instance-config.md#authz--repository-project-metadata-and-vault-authorization) for the rules, validation, and tool scope.
