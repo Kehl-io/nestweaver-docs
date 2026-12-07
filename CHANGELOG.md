@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.4](https://github.com/Kehl-io/nestweaver-docs/compare/v0.9.3...v0.9.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* document scoped project grants in NestWeaver 12.4.0 ([#46](https://github.com/Kehl-io/nestweaver-docs/issues/46)) ([8e0928e](https://github.com/Kehl-io/nestweaver-docs/commit/8e0928e484bc9751b2b4a80cbd8d3eca32081ef7))
+
 ## [0.9.3](https://github.com/Kehl-io/nestweaver-docs/compare/v0.9.2...v0.9.3) (2026-12-07)
 
 
