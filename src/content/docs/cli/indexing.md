@@ -59,6 +59,10 @@ Indexing never runs programs from the repository it reads. Git is called with th
 
 Go files marked `//go:build ignore` (or the legacy `// +build ignore`) are left out of package resolution and build variants, as `go build` leaves them out.
 
+## Upgrading to 12.4.2
+
+Resolver generation is **29**, parsed cache is **23**, and Markdown derivation stays **6**. Storage format 53 is unchanged from 12.4.1, so there is no storage migration and no vault re-derive. Run `nestweaver stale-check` with your usual database and config and force-index each repository marked `OLD-RESOLVER` or listed under `resolver_stale_repos` in JSON. Upgrade read-only snapshot replicas before their origin. See the [12.4.2 guide](/guides/release-12-4-2/) for config validation and rollback.
+
 ## Upgrading to 12.4.1
 
 [Quit MCP clients, stop the old daemon and back up with the previous binary before installing](/guides/release-12-4-1/#upgrade-an-existing-database). An existing format-49 database moves to storage format 53 at the first writable checkpoint. Resolver generation is **28**, parsed cache is **22**, and Markdown derivation is **6**.
@@ -134,7 +138,7 @@ nestweaver stale-check --db ./nestweaver.lbug
 nestweaver index --repo ./my-project --db ./nestweaver.lbug --force
 ```
 
-A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.4.1 the generation is 28; every repository recorded at another generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
+A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.4.2 the generation is 29; every repository recorded at another generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
 
 An index that is killed part-way is recorded as incomplete: `stale-check` reports the repo as `incomplete`, and the next `index` rebuilds it in full.
 

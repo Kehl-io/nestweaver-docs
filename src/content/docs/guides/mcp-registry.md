@@ -2,7 +2,7 @@
 title: MCP Registry preparation
 description: Package identity, local stdio configuration and the separate registry publication checklist.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Proposed listing: **NestWeaver** (`io.github.Kehl-io/nestweaver`).
