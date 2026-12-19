@@ -35,4 +35,12 @@ NestWeaver 12.4.3 strengthens checkout ownership checks and preserves newer runn
 
 ## Roll back
 
-Stop the daemon and clients, install the intended older binary, and ensure all services and clients use it. For a database migrated from format 49, restore the pre-upgrade backup into a fresh directory using the binary that created it; the [12.4.1 rollback instructions](/guides/release-12-4-1/#roll-back) describe the restore. Restore returns the database to the backup's state, so later changes must be re-indexed. From 12.4.2, the storage format is unchanged.
+Stop clients and stop the actual running newer daemon using its matching binary before switching executables. Install the intended older binary and ensure all services and clients use it. From 12.4.2, the storage format is unchanged.
+
+For a database migrated from format 49, use the binary that created the pre-upgrade archive to restore into a fresh data directory:
+
+```sh
+/path/to/old/nestweaver backup restore /path/to/pre-12-4-3.nwsnap.zst --data-dir /path/to/restored-data
+```
+
+Check the restored database with the old binary before switching client paths. Restore returns the database to the backup's state, so later changes must be re-indexed. See the [12.4.1 rollback instructions](/guides/release-12-4-1/#roll-back) for further details.
