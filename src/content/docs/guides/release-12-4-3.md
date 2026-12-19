@@ -15,7 +15,7 @@ NestWeaver 12.4.3 strengthens checkout ownership checks and preserves newer runn
    nestweaver backup save /path/to/pre-12-4-3.nwsnap.zst --db /path/to/nestweaver.lbug --config /path/to/instance.toml
    ```
 
-2. Install the new release, validate the config, and update every editor, service, and client to use the intended executable. An older client does not automatically replace a newer running daemon.
+2. Install the new release, validate the config, and update every editor, service, and client to use the intended executable. Starting with 12.4.3, a client refuses to replace a newer or unorderable daemon. Update all client binary paths before reconnecting; earlier binaries do not have this guard.
 
    ```sh
    npm install --global nestweaver@12.4.3
