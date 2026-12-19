@@ -7,8 +7,8 @@ sidebar:
 
 Install the CLI, then [index a repository](/getting-started/quick-start/). If you want the picture first, read [what NestWeaver is](/getting-started/overview/) or the [Web UI tour](/web-ui/).
 
-:::caution[Upgrading an existing database to 12.4.2]
-Quit MCP clients and stop the old daemon before installing. Force-index repositories reported as resolver-stale (generation 29), and upgrade snapshot replicas before their origin. From 12.4.1 there is no storage migration; a format-49 database (12.3.x or earlier) upgrades to format 53 at the first writable checkpoint, so save a backup with the previous binary first. See the [12.4.2 upgrade and rollback steps](/guides/release-12-4-2/).
+:::caution[Upgrading an existing database to 12.4.3]
+Quit MCP clients and stop the old daemon before installing. Force-index repositories reported as resolver-stale (generation 29), and upgrade snapshot replicas before their origin. From 12.4.1 there is no storage migration; a format-49 database (12.3.x or earlier) upgrades to format 53 at the first writable checkpoint, so save a backup with the previous binary first. Legacy Git-backed subdirectory registrations may require a verified explicit re-index. See the [12.4.3 upgrade and rollback steps](/guides/release-12-4-3/).
 :::
 
 ## npm (recommended)
