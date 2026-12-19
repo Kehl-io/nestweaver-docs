@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/Kehl-io/nestweaver-docs/compare/v0.11.0...v0.12.0) (2026-12-19)
+
+
+### Features
+
+* document NestWeaver 12.4.3 upgrade ([d3c7c0c](https://github.com/Kehl-io/nestweaver-docs/commit/d3c7c0c57de5fa60f27146b27535ab8cbc507a98))
+
 ## [0.11.0](https://github.com/Kehl-io/nestweaver-docs/compare/v0.10.0...v0.11.0) (2026-12-15)
 
 
