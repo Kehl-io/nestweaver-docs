@@ -59,6 +59,10 @@ Indexing never runs programs from the repository it reads. Git is called with th
 
 Go files marked `//go:build ignore` (or the legacy `// +build ignore`) are left out of package resolution and build variants, as `go build` leaves them out.
 
+## Upgrading to 12.4.4
+
+[Back up with the previous binary before installing](/guides/release-12-4-4/#upgrade). Resolver generation is **31**, parsed cache is **25**, and Markdown derivation is **7**. Storage format 53 is unchanged from 12.4.3. Force-index every repository reported as `outdated_resolver` by `stale-check`, preserving the usual database and config bindings. The daemon re-derives eligible vaults automatically. Refresh any vault that still needs it after startup. Upgrade read-only snapshot replicas before their origin and verify the client and daemon versions before trusting results. See the [12.4.4 guide](/guides/release-12-4-4/) for config validation and rollback.
+
 ## Upgrading to 12.4.2
 
 Resolver generation is **29**, parsed cache is **23**, and Markdown derivation stays **6**. Storage format 53 is unchanged from 12.4.1, so there is no storage migration and no vault re-derive. Run `nestweaver stale-check` with your usual database and config and force-index each repository marked `OLD-RESOLVER` or listed under `resolver_stale_repos` in JSON. Upgrade read-only snapshot replicas before their origin. See the [12.4.2 guide](/guides/release-12-4-2/) for config validation and rollback.
@@ -138,7 +142,7 @@ nestweaver stale-check --db ./nestweaver.lbug
 nestweaver index --repo ./my-project --db ./nestweaver.lbug --force
 ```
 
-A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.4.2 the generation is 29; every repository recorded at another generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
+A plain `index` is not enough: a generation-stale repo can already be at git HEAD, so the incremental path finds nothing to do. In 12.4.4 the resolver generation is 31. Every repository recorded at an earlier generation needs one forced re-index. Use the release-specific notes above for vault refresh instructions.
 
 An index that is killed part-way is recorded as incomplete: `stale-check` reports the repo as `incomplete`, and the next `index` rebuilds it in full.
 
