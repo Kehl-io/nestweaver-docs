@@ -58,6 +58,8 @@ weight_bm25 = 0.25
 weight_semantic = 0.35
 ```
 
+Starting with 12.4.4, each retrieval weight must be finite and non-negative, and the combined sum must be positive and finite. NestWeaver divides each weight by the sum, so proportionally scaled weights produce the same relevance and ordering. Validate the instance config before restarting the daemon.
+
 :::tip[Token efficiency]
 `nestweaver context` and `brain_context` resolve names, tags, titles, and UIDs. A question such as "how does authentication work" belongs on `nestweaver investigate`. File paths belong on `nestweaver context` / `code_context`, not on `brain_context`.
 :::
