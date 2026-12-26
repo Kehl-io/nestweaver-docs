@@ -7,8 +7,8 @@ sidebar:
 
 Install the CLI, then [index a repository](/getting-started/quick-start/). If you want the picture first, read [what NestWeaver is](/getting-started/overview/) or the [Web UI tour](/web-ui/).
 
-:::caution[Upgrading an existing database to 12.4.4]
-Quit MCP clients, stop the old daemon with its existing binary, and save a backup with that binary before installing. Keep the backup outside the data directory. After upgrading all client paths, force-index repositories reported as resolver-stale (generation 31, parsed cache 25) and check vaults for Markdown derivation 7. Upgrade snapshot replicas before their origin. Storage format 53 is unchanged from 12.4.3, but a format-49 database (12.3.x or earlier) upgrades at the first writable checkpoint. See the [12.4.4 upgrade and rollback steps](/guides/release-12-4-4/).
+:::caution[Upgrading an existing database to 12.4.5]
+Quit MCP clients, stop the old daemon with its existing binary, and save a backup with that binary before installing. Keep the backup outside the data directory. An up-to-date 12.4.4 index needs no reindex or vault refresh for this patch. Older indexes may still need a resolver rebuild or vault refresh. A format-49 database upgrades at the first writable checkpoint. See the [12.4.5 upgrade and rollback steps](/guides/release-12-4-5/).
 :::
 
 ## npm (recommended)
