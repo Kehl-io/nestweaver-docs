@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-Install `nestweaver@12.4.4`, index the repositories you need, then configure the
+Install `nestweaver@12.4.5`, index the repositories you need, then configure the
 client with the same absolute database path. No model or API key is required for
 structural queries; embeddings are optional. If you already have a database,
-[read the 12.4.4 upgrade steps before installing](/guides/release-12-4-4/).
+[read the 12.4.5 upgrade steps before installing](/guides/release-12-4-5/).
 
 ```sh
-npm install --global nestweaver@12.4.4
+npm install --global nestweaver@12.4.5
 nestweaver index --repo /path/to/repo --db /absolute/path/to/nestweaver.lbug
 nestweaver setup --db /absolute/path/to/nestweaver.lbug
 nestweaver brain status --db /absolute/path/to/nestweaver.lbug --json
@@ -61,7 +61,7 @@ After upgrading, run `stale-check` and force-index each repository it reports
 as `outdated_resolver`. Repositories indexed by 12.4.3 or earlier need resolver
 upgrade to generation 31. Check that eligible vaults re-derive to Markdown
 derivation 7, then refresh any vault still reported as needing a refresh.
-Follow the [release-specific upgrade steps](/guides/release-12-4-4/) for storage,
+Follow the [release-specific upgrade steps](/guides/release-12-4-5/) for storage,
 rollback, and client version checks. Check `stale-check` and coverage
 warnings before trusting results. Configured projects require
 `nestweaver materialize-projects --config <config> --db <db>` after topology
