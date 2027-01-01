@@ -72,4 +72,10 @@ When either `[authz.rules]` or `[authz.project_rules]` is enabled, restricted ca
 
 Vault content stays restricted to the administrator. Vault tools, their RPCs, and vault listings are refused for restricted callers. `brain_search` returns only code symbols to those callers. The health check withholds watcher detail. A hybrid client with a restricted upstream token sees vault results from its local graph.
 
-Starting with 12.4.4, when repository or project authorization rules are active, operational `/metrics` are available only to the admin token. Configure the scraper to authenticate with that token. Authorization changes require restarting the server. See the [12.4.0 instance configuration reference](https://github.com/Kehl-io/nestweaver/blob/v12.4.0/docs/guide/instance-config.md#authz--repository-project-metadata-and-vault-authorization) for the rules, validation, and tool scope.
+Starting with 12.4.4, when repository or project authorization rules are active, operational `/metrics` are available only to the admin token. Configure the scraper to authenticate with that token. Authorization changes require restarting the server. See the [instance configuration reference](https://github.com/Kehl-io/nestweaver/blob/v12.4.6/docs/guide/instance-config.md#authz--repository-project-metadata-and-vault-authorization) for the rules, validation, and tool scope.
+
+### Loopback Web UI
+
+Starting with 12.4.6, `nestweaver ui` and the daemon's UI launcher refuse to start by default when either authorization rule table has entries. The loopback Web UI serves requests without a caller identity. Use an authorized CLI or MCP client to access an instance under its configured rules.
+
+On a trusted machine where all loopback clients may access every repository, project, and vault served by the UI, set `allow_unrestricted_loopback_ui = true` under `[authz]` in the instance config and restart the daemon. The setting applies to the Web UI. RPC and MCP requests continue to enforce the configured rules.
